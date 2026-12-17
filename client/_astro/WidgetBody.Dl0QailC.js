@@ -1,0 +1,1 @@
+import{m as e}from"./components.CYOW7hbE.js";import{t}from"./jsx-runtime.DLXsw1_I.js";var n=t();function r(){return n.jsx(e,{endpoint:`/documents/summary`})}export{r as default};

@@ -1,0 +1,1 @@
+import{m as e}from"./components.CYOW7hbE.js";import{t}from"./jsx-runtime.DLXsw1_I.js";var n=t();function r(){return n.jsx(e,{endpoint:`/messages/summary`,value:e=>Number(e.unread??0)})}export{r as default};
