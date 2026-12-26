@@ -1,0 +1,1 @@
+import{m as e}from"./components.DokC2gRB.js";import{t}from"./jsx-runtime.CSEL2ejO.js";var n=t();function r(){return n.jsx(e,{endpoint:`/documents/summary`})}export{r as default};
