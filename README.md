@@ -95,7 +95,7 @@ prebuilt `node_modules/` and `tmp/`. `scripts/pack-release.mjs` from tds-shared
 assembles it as a `postbuild` and refuses to produce a tree that could not start.
 
 - **`dev` branch** — auto-built on every push to `main` (`dev.yml`), not deployed.
-- **`release` branch** — the manual button (`release.yml`): builds, force-pushes
+- **`release` branch** — every push to `main` (`release.yml`): tests, builds, force-pushes
   `release/` to `release`, pings `DEPLOY_WEBHOOK_URL`. The production host pulls
   `release`.
 
