@@ -1,22 +1,23 @@
-name: Release → release branch (manual)
+name: Release → release branch
 
-# Production build, ONLY on the manual button. Builds the portal, force-publishes
-# the RELEASE TREE to the orphan `release` branch (the production host pulls
-# this), then pings the deploy webhook so the host goes live. Installs host +
-# extensions from GitHub Packages (NPM_TOKEN = PACKAGE_TOKEN via the committed
-# .npmrc).
+# Production deploy on every push to main (docs-only pushes excepted) and on the
+# manual button. The checks run in the same job before anything is published: if
+# tests or build fail, the `release` branch and the live site stay as
+# they are.
 #
-# `release/`, not `dist/`, since 2026-08-25: this product is server-rendered, so
-# the host needs the SSR bundle, the Passenger startup file and a prebuilt
-# node_modules alongside the document root. scripts/pack-release.mjs (from
-# tds-shared) assembles all of it as a postbuild and refuses to produce a tree
-# that could not start on the host.
+# scripts/pack-release.mjs (from tds-shared) assembles `release/` as a postbuild
+# and refuses to produce a tree that could not start on the host.
 #
-# NOTE for whoever configures the vhost: the deployed branch is an APPLICATION
-# now, not a folder of files. Pushing it at a domain still configured for static
-# serving takes the portal down on every path — see DEPLOY-PLESK.md §3.2.
+# The release tree is a Node application (Passenger): the host needs the Node app
+# enabled, document root `client/`, startup file `app.cjs` and a restart after the
+# pull. The production host is set up that way. Before pointing DEPLOY_WEBHOOK_URL
+# at another host, configure that host first. See
+# DEPLOY-PLESK.md §3.2.
 
 on:
+  push:
+    branches: [main]
+    paths-ignore: ['*.md', 'docs/**']
   workflow_dispatch:
 
 concurrency:

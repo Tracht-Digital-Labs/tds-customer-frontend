@@ -23,11 +23,11 @@ Invariants, each failing silently without it (the test suite pins them):
 | Branch | Workflow | Result |
 |---|---|---|
 | `dev` | `dev.yml` on every push to `main` | Build artifact, **not deployed** |
-| `release` | `release.yml`, manual button | Builds, force-pushes `release/` to `release`, pings `DEPLOY_WEBHOOK_URL`; production pulls `release` |
+| `release` | `release.yml` on every push to `main`, or by button | Builds, force-pushes `release/` to `release`, pings `DEPLOY_WEBHOOK_URL`; production pulls `release` |
 
 - **The deployed branch is an application** (`app.cjs`, `server/`, `client/` as document root, a
   prebuilt `node_modules`). Pushed at a domain configured for static serving, it takes the portal
-  down on every path. That is why `release.yml` has no push trigger.
+  down on every path: configure a new host before pointing `DEPLOY_WEBHOOK_URL` at it.
 - After a deploy the Node app needs a restart on the host.
 - **The vhost SPA fallback (`try_files … /index.html`) must be gone.** Otherwise every unmatched
   path, including mis-resolved relative API calls, answers 200 with dashboard HTML.
